@@ -1,6 +1,10 @@
-# Application 개발 관련 기록
+- Application 개발 관련 기록
+
+## Blog Post
 
 - [Spring Boot Multi DataSource Setup for DB Replication(MySQL)](https://beaniejoy.tistory.com/109)
+
+<br>
 
 ## 좋아요 기능 개발
 
