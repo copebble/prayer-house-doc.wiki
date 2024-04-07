@@ -1,1 +1,31 @@
-Application 개발 관련 기록
+# Application 개발 관련 기록
+
+- [Spring Boot Multi DataSource Setup for DB Replication(MySQL)](https://beaniejoy.tistory.com/109)
+
+## 좋아요 기능 개발
+
+- ASIS
+
+```
+1. 좋아요 버튼 클릭시 `prayer_likes` 신규 저장
+2. `prayer_like_events` 신규 저장  
+3. 배치로 `prayer_like_events` 데이터 가져와서 prayer_lapses - like_count update
+```
+
+위 프로세스의 문제점은 배치 스케줄러의 주기에 따라 좋아요 반영에 대해 지연 발생(완전 실시간 X)
+
+만약 event driven 방식이라면 개선 가능한 것인가?
+
+- TOBE
+
+```
+1. 좋아요 버튼 클릭시 `prayer_likes`신규 저장 (매핑 위해 필요)
+2. kafka 통해 like event 전달
+3. listener에서 prayer_lapses의 like_count를 bulk로 update (중간 throttling 필요)
+  3-1. listener에 오면 prayer_like_events에 우선 저장
+  3-2. lastLikeAppliedAt(redis) + throttlingDuration > current_time (millisec 단위로 계산) 조건 체크
+    3-2-1. 만약 true면 `prayer_like_events` 값 가져와서 `prayer_lapses` like_count bulk update
+    3-2-2. false면 return; (끝)
+  3-3. prayer_lapses like_count에 신규 반영 되었으면 lastLikeAppliedAt 현재 시간으로 update(redis)
+```
+위 방식 고려해볼 것
