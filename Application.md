@@ -34,4 +34,5 @@
     3-2-2. false면 return; (끝)
   3-3. prayer_lapses like_count에 신규 반영 되었으면 lastLikeAppliedAt 현재 시간으로 update(redis)
 ```
-위 방식 고려해볼 것
+위 방식 고려해볼 것  
+취약점이 있는데 이벤트가 안들어오면 throttling 걸려 반영되지 못한 prayer_like_events 데이터가 발생할 수도 있다.
