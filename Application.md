@@ -10,7 +10,17 @@
 
 ## 좋아요 기능 개발
 
-- ASIS
+1. 모든 작업 one transaction에 해결 
+
+```
+1. 좋아요 버튼 클릭시 `prayer_likes` 신규 저장
+2. `prayer_lapses`의 `like_count` 필드에 +1 update
+```
+위 방식은 구현방식은 아주 간단해서 좋다.  
+하지만 치명적인 단점 존재
+- 사용자들이 좋아요 누를 때마다 개별건 마다 prayer_lapses 데이터에 lock을 걸어야 한다.
+
+2. 배치로 진행
 
 ```
 1. 좋아요 버튼 클릭시 `prayer_likes` 신규 저장
