@@ -47,5 +47,7 @@
   3-3. prayer_lapses like_count에 신규 반영 되었으면 lastLikeAppliedAt 현재 시간으로 update(redis)
 ```
 위 방식 고려해볼 것  
-취약점이 있는데 이벤트가 안들어오면 throttling 걸려 반영되지 못한 prayer_like_events 데이터가 발생할 수도 있다.  
+throttling_duration 동안 쌓인 event들을 가지고 한꺼번에 prayer_lapses에 반영하기 때문에 lock 걸리는 횟수가 줄어든다.
+
+취약점이 있는데 이벤트가 안들어오면 throttling 걸려 반영되지 못한 prayer_like_events 데이터가 발생할 수도 있다.    
 이를 위해 배치를 병행해서 돌린다거나 보조 처리 프로세스가 필요해 보이는데 이것도 좋은 방법인지 모르겠음
