@@ -10,6 +10,8 @@
 
 ## 좋아요 기능 개발
 
+### 프로세스
+
 1. 모든 작업 one transaction에 해결 
 
 ```
@@ -51,3 +53,8 @@ throttling_duration 동안 쌓인 event들을 가지고 한꺼번에 prayer_laps
 
 취약점이 있는데 이벤트가 안들어오면 throttling 걸려 반영되지 못한 prayer_like_events 데이터가 발생할 수도 있다.    
 이를 위해 배치를 병행해서 돌린다거나 보조 처리 프로세스가 필요해 보이는데 이것도 좋은 방법인지 모르겠음
+
+### 기도제목 게시글 좋아요 리스트 조회
+
+redis cache 같은 곳에 post id > list(member_id, username, user_id) 데이터 적재 필요  
+LIKE, LIKE_CANCEL 이벤트에 따라 최종적으로 해당 list에 insert 혹은 delete를 해야할 필요가 있어 보임
