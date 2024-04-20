@@ -36,7 +36,7 @@
 
 만약 event driven 방식이라면 개선 가능한 것인가?
 
-3. event driven 방식
+3. event driven 방식 (X)
 
 ```
 1. 좋아요 버튼 클릭시 `prayer_likes`신규 저장 (매핑 위해 필요)
