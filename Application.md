@@ -58,3 +58,9 @@ throttling_duration 동안 쌓인 event들을 가지고 한꺼번에 prayer_laps
 
 redis cache 같은 곳에 post id > list(member_id, username, user_id) 데이터 적재 필요  
 LIKE, LIKE_CANCEL 이벤트에 따라 최종적으로 해당 list에 insert 혹은 delete를 해야할 필요가 있어 보임
+
+<br>
+
+## 기도 제목 피드 개발
+
+twitter의 simple read 방식 고려  
