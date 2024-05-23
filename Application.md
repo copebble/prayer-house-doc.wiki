@@ -36,7 +36,7 @@
 
 만약 event driven 방식이라면 개선 가능한 것인가?
 
-3. event driven 방식 (X)
+3. event driven 방식 + 좋아요 집계 배치 혼합
 
 ```
 - `prayer-house-api` application (API 단계)
