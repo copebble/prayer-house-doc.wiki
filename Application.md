@@ -48,8 +48,8 @@
 2. 기도 제목 좋아요 테이블 `prayer_likes` 데이터 insert
 3. 기도 제목 좋아요 레코드 `prayer_like_records` 데이터 insert (배치를 통한 like_count 계산 update 위함)
 4. 기도 제목 좋아요 개수 캐시 increment
-  - 여기에 Distributed Lock(Redisson) 적용한 비동기 처리 과정에서 atomic 보장
-  - Redis INCR 자체에 atomic 연산을 지원하지만 좋아요 개수 자체가 Redis에 없는 경우가 존재하기에 lock을 통해 atomic 보장하는 것으로 변경
+  4-1. 여기에 Distributed Lock(Redisson) 적용한 비동기 처리 과정에서 atomic 보장
+  4-2. Redis INCR 자체에 atomic 연산을 지원하지만 좋아요 개수 자체가 Redis에 없는 경우가 존재하기에 lock을 통해 atomic 보장하는 것으로 변경
 ```
 
 ### 기도제목 게시글 좋아요 리스트 조회
