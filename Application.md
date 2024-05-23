@@ -39,20 +39,18 @@
 3. event driven 방식 (X)
 
 ```
-1. 좋아요 버튼 클릭시 `prayer_likes`신규 저장 (매핑 위해 필요)
-2. kafka 통해 like event 전달
-3. listener에서 prayer_lapses의 like_count를 bulk로 update (중간 throttling 필요)
-  3-1. listener에 오면 prayer_like_events에 우선 저장
-  3-2. lastLikeAppliedAt(redis) + throttlingDuration > current_time (millisec 단위로 계산) 조건 체크
-    3-2-1. 만약 true면 `prayer_like_events` 값 가져와서 `prayer_lapses` like_count bulk update
-    3-2-2. false면 return; (끝)
-  3-3. prayer_lapses like_count에 신규 반영 되었으면 lastLikeAppliedAt 현재 시간으로 update(redis)
-```
-위 방식 고려해볼 것  
-throttling_duration 동안 쌓인 event들을 가지고 한꺼번에 prayer_lapses에 반영하기 때문에 lock 걸리는 횟수가 줄어든다.
+- `prayer-house-api` application (API 단계)
+1. 좋아요 버튼 클릭시 기도 제목 경과(`prayer_lapses`), 좋아요한 회원(`member`) db 조회
+2. 정상 상태 체크된 데이터 조회 후 kafka 통해 like event producing
 
-취약점이 있는데 이벤트가 안들어오면 throttling 걸려 반영되지 못한 prayer_like_events 데이터가 발생할 수도 있다.    
-이를 위해 배치를 병행해서 돌린다거나 보조 처리 프로세스가 필요해 보이는데 이것도 좋은 방법인지 모르겠음
+- `prayer-house-event` application (consuming 단계)
+1. like event consuming
+2. 기도 제목 좋아요 테이블 `prayer_likes` 데이터 insert
+3. 기도 제목 좋아요 레코드 `prayer_like_records` 데이터 insert (배치를 통한 like_count 계산 update 위함)
+4. 기도 제목 좋아요 개수 캐시 increment
+  - 여기에 Distributed Lock(Redisson) 적용한 비동기 처리 과정에서 atomic 보장
+  - Redis INCR 자체에 atomic 연산을 지원하지만 좋아요 개수 자체가 Redis에 없는 경우가 존재하기에 lock을 통해 atomic 보장하는 것으로 변경
+```
 
 ### 기도제목 게시글 좋아요 리스트 조회
 
