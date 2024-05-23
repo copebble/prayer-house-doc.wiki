@@ -61,4 +61,4 @@ LIKE, LIKE_CANCEL 이벤트에 따라 최종적으로 해당 list에 insert 혹�
 
 ## 기도 제목 피드 개발
 
-twitter의 simple read 방식 고려  
+- twitter의 simple read 방식 고려
