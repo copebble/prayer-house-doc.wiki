@@ -1,14 +1,27 @@
-- Application 개발 관련 기록
+- Application 기능 개발 관련 기록
 
 <br>
 
-## Blog Post
+## 📌 Blog Post
 
 - [Spring Boot Multi DataSource Setup for DB Replication(MySQL)](https://beaniejoy.tistory.com/109)
 
 <br>
 
-## 좋아요 기능 개발
+## 📌 기도 제목 신규 발행 기능 개발
+
+- twitter의 simple read / push model 방식 고려
+- 기도 제목 신규 발행 성공시 기도 제목 발행 이벤트 produce
+- 기도 제목 발행 이벤트 consume하는 곳에서 timeline(feed) 별도 테이블에 작성자를 팔로우 하는 사람에 대해서 bulk insert(push)
+- 완전하지 않지만 fan-out 방식으로 개발
+
+<br>
+
+## 📌 기도 제목 피드 조회 개발
+
+<br>
+
+## 📌 좋아요 기능 개발
 
 ### 프로세스
 
@@ -58,7 +71,3 @@ redis cache 같은 곳에 post id > list(member_id, username, user_id) 데이터
 LIKE, LIKE_CANCEL 이벤트에 따라 최종적으로 해당 list에 insert 혹은 delete를 해야할 필요가 있어 보임
 
 <br>
-
-## 기도 제목 피드 개발
-
-- twitter의 simple read 방식 고려
