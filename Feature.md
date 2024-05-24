@@ -2,12 +2,6 @@
 
 <br>
 
-## 📌 Blog Post
-
-- [Spring Boot Multi DataSource Setup for DB Replication(MySQL)](https://beaniejoy.tistory.com/109)
-
-<br>
-
 ## 📌 기도 제목 신규 발행 기능 개발
 
 - twitter의 simple read / push model 방식 고려
